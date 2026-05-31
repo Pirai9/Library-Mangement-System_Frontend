@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
+import { useLanguage } from '@/context/LanguageContext'
 import { analyticsApi, booksApi } from '@/api/axios'
 import StatCard from '@/components/ui/StatCard'
 import BookCard from '@/components/ui/BookCard'
@@ -17,6 +18,7 @@ import {
 export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const { t } = useLanguage()
 
   const { data: dashboardData, isLoading } = useQuery({
     queryKey: ['dashboard-stats'],
@@ -74,9 +76,9 @@ export default function Dashboard() {
   // Greeting based on time of day
   const getGreeting = () => {
     const hrs = new Date().getHours()
-    if (hrs < 12) return 'Good Morning'
-    if (hrs < 18) return 'Good Afternoon'
-    return 'Good Evening'
+    if (hrs < 12) return t('good_morning')
+    if (hrs < 18) return t('good_afternoon')
+    return t('good_evening')
   }
 
   // Quick Action Cards depending on user role
@@ -153,16 +155,16 @@ export default function Dashboard() {
             {getGreeting()}, {user?.name}! <span className="animate-bounce">👋</span>
           </h2>
           <p className="text-white/50 text-sm">
-            Here is what is happening in the library today. You are logged in as{' '}
+            {t('dashboard_greeting_sub')}{' '}
             <span className="text-indigo-400 font-semibold capitalize">{user?.role}</span>.
           </p>
         </div>
         <div className="flex gap-2">
           <Link to="/profile" className="btn-secondary text-xs font-semibold py-2 px-4 rounded-xl">
-            My Profile
+            {t('my_profile')}
           </Link>
           <button onClick={() => navigate('/books')} className="btn-primary text-xs font-semibold py-2 px-4 rounded-xl">
-            Explore Books <FiArrowRight />
+            {t('explore_books')} <FiArrowRight />
           </button>
         </div>
       </motion.div>
@@ -170,42 +172,42 @@ export default function Dashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <StatCard
-          title="Total Books"
+          title={t('total_books')}
           value={stats.total_books}
           icon={FiBook}
           color="indigo"
           loading={isLoading}
         />
         <StatCard
-          title="Available"
+          title={t('available')}
           value={stats.available_books}
           icon={FiBookOpen}
           color="emerald"
           loading={isLoading}
         />
         <StatCard
-          title="Borrowed"
+          title={t('borrowed')}
           value={stats.borrowed_books}
           icon={FiBookmark}
           color="violet"
           loading={isLoading}
         />
         <StatCard
-          title="Overdue"
+          title={t('overdue')}
           value={stats.overdue_books}
           icon={FiClock}
           color="rose"
           loading={isLoading}
         />
         <StatCard
-          title="Students"
+          title={t('students')}
           value={stats.active_students}
           icon={FiUsers}
           color="amber"
           loading={isLoading}
         />
         <StatCard
-          title="Reservations"
+          title={t('reservations')}
           value={stats.pending_reservations}
           icon={FiTrendingUp}
           color="cyan"
@@ -219,11 +221,11 @@ export default function Dashboard() {
         <div className="glass-card p-6 lg:col-span-2 flex flex-col justify-between min-h-[350px]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-white font-bold text-base">Borrowing Activity</h3>
-              <p className="text-white/40 text-xs mt-0.5">Monthly breakdown of borrowings</p>
+              <h3 className="text-white font-bold text-base">{t('borrowing_activity')}</h3>
+              <p className="text-white/40 text-xs mt-0.5">{t('monthly_breakdown')}</p>
             </div>
             <span className="text-xs text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-2.5 py-1 font-semibold">
-              Live Data
+              {t('live_data')}
             </span>
           </div>
 
@@ -257,8 +259,8 @@ export default function Dashboard() {
         {/* Category Distribution */}
         <div className="glass-card p-6 flex flex-col justify-between min-h-[350px]">
           <div>
-            <h3 className="text-white font-bold text-base mb-1">Categories</h3>
-            <p className="text-white/40 text-xs mb-4">Book distribution across categories</p>
+            <h3 className="text-white font-bold text-base mb-1">{t('categories')}</h3>
+            <p className="text-white/40 text-xs mb-4">{t('category_distribution_desc')}</p>
           </div>
 
           <div className="flex-1 flex items-center justify-center">
@@ -307,11 +309,11 @@ export default function Dashboard() {
         <div className="glass-card p-6 xl:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-white font-bold text-base">Popular Books</h3>
-              <p className="text-white/40 text-xs mt-0.5">Top read and borrowed books</p>
+              <h3 className="text-white font-bold text-base">{t('popular_books')}</h3>
+              <p className="text-white/40 text-xs mt-0.5">{t('recent_activity')}</p>
             </div>
             <Link to="/books" className="text-indigo-400 hover:text-indigo-300 text-xs font-semibold flex items-center gap-1">
-              View All <FiArrowRight />
+              {t('view_all')} <FiArrowRight />
             </Link>
           </div>
 
@@ -329,7 +331,7 @@ export default function Dashboard() {
           ) : (
             <div className="flex flex-col items-center justify-center py-10 border border-white/5 rounded-xl bg-white/[0.01]">
               <FiBook className="text-white/20 text-3xl mb-2" />
-              <p className="text-white/40 text-xs">No popular books found yet.</p>
+              <p className="text-white/40 text-xs">{t('no_popular_books')}</p>
             </div>
           )}
         </div>
@@ -338,7 +340,7 @@ export default function Dashboard() {
         <div className="space-y-6">
           {/* Quick Actions */}
           <div className="glass-card p-6">
-            <h3 className="text-white font-bold text-base mb-4">Quick Actions</h3>
+            <h3 className="text-white font-bold text-base mb-4">{t('quick_actions')}</h3>
             <div className="grid grid-cols-2 gap-3">
               {quickActions.map(action => (
                 <Link
@@ -369,8 +371,8 @@ export default function Dashboard() {
                 <FiZap className="text-white text-sm" />
               </div>
               <div>
-                <h3 className="text-white font-bold text-sm">AI Smart Insights</h3>
-                <span className="text-[10px] text-indigo-400 font-medium">Assistant Recommendations</span>
+                <h3 className="text-white font-bold text-sm">{t('ai_insights')}</h3>
+                <span className="text-[10px] text-indigo-400 font-medium">{t('assistant_recommendations')}</span>
               </div>
             </div>
 
@@ -398,9 +400,9 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <FiActivity className="text-indigo-400 text-lg" />
-              <h3 className="text-white font-bold text-base">Recent Library Activity</h3>
+              <h3 className="text-white font-bold text-base">{t('recent_library_activity')}</h3>
             </div>
-            <span className="text-white/40 text-xs">Latest log updates</span>
+            <span className="text-white/40 text-xs">{t('latest_log_updates')}</span>
           </div>
 
           {recentActivity && recentActivity.length > 0 ? (
@@ -428,7 +430,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="text-center py-6 border border-dashed border-white/10 rounded-xl">
-              <p className="text-white/30 text-xs">No recent borrowings recorded.</p>
+              <p className="text-white/30 text-xs">{t('no_recent_borrowings')}</p>
             </div>
           )}
         </div>

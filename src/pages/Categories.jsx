@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { categoriesApi } from '@/api/axios'
 import { useAuth } from '@/context/AuthContext'
@@ -15,6 +16,11 @@ export default function Categories() {
   const { isAdmin, isLibrarian } = useAuth()
   const queryClient = useQueryClient()
   const canManage = isAdmin || isLibrarian
+  const navigate = useNavigate()
+
+  const handleCategoryClick = (categoryId) => {
+    navigate(`/books?category=${categoryId}`)
+  }
 
   const [addEditModal, setAddEditModal] = useState({ open: false, mode: 'create', category: null })
   const [deleteModal, setDeleteModal] = useState({ open: false, category: null })
@@ -149,7 +155,8 @@ export default function Categories() {
               key={category.id}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
-              className="glass-card p-5 relative overflow-hidden flex flex-col justify-between"
+              onClick={() => handleCategoryClick(category.id)}
+              className="glass-card p-5 relative overflow-hidden flex flex-col justify-between cursor-pointer"
               style={{
                 border: `1px solid ${category.color || '#6366f1'}33`,
                 boxShadow: `0 8px 30px ${category.color || '#6366f1'}06`
@@ -181,10 +188,10 @@ export default function Categories() {
 
                   {canManage && (
                     <div className="flex items-center gap-1.5">
-                      <button onClick={() => handleOpenEdit(category)} className="text-white/40 hover:text-white transition-colors p-1" title="Edit">
+                      <button onClick={(e) => { e.stopPropagation(); handleOpenEdit(category) }} className="text-white/40 hover:text-white transition-colors p-1" title="Edit">
                         <FiEdit className="text-sm" />
                       </button>
-                      <button onClick={() => setDeleteModal({ open: true, category })} className="text-white/40 hover:text-rose-400 transition-colors p-1" title="Delete">
+                      <button onClick={(e) => { e.stopPropagation(); setDeleteModal({ open: true, category }) }} className="text-white/40 hover:text-rose-400 transition-colors p-1" title="Delete">
                         <FiTrash2 className="text-sm" />
                       </button>
                     </div>

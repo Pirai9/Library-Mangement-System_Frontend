@@ -7,7 +7,7 @@ const SUGGESTIONS = [
   "How do I borrow a book?",
   "Tell me about overdue fines",
   "Recommend some popular books",
-  "What is the Smart Library Hub?",
+  "What is the PMV Library Management System?",
 ]
 
 export default function AIAssistant() {
@@ -63,8 +63,8 @@ export default function AIAssistant() {
         } catch {
           reply = "No popular books are registered in the library database at the moment. Explore our catalog to find your next read!"
         }
-      } else if (query.includes('hub') || query.includes('what is') || query.includes('smart library')) {
-        reply = "Smart Library Hub is an AI-powered next-generation Library Management System designed for students, librarians, and administrators to seamlessly manage physical and digital books, track reading progress, and view live analytics."
+      } else if (query.includes('hub') || query.includes('what is') || query.includes('pmv') || query.includes('smart library')) {
+        reply = "PMV Library Management System is an AI-powered next-generation library system designed for students, librarians, and administrators to seamlessly manage physical and digital books, track reading progress, and view live analytics."
       } else if (query.includes('hello') || query.includes('hi') || query.includes('hey')) {
         reply = "Hello there! How is your day going? Let me know if you need help finding or borrowing books."
       } else if (query.includes('help') || query.includes('features')) {

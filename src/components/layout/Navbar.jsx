@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
 import { useTheme } from '@/context/ThemeContext'
+import { useLanguage } from '@/context/LanguageContext'
 import { booksApi, notificationsApi } from '@/api/axios'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -14,6 +15,7 @@ import { format } from 'date-fns'
 export default function Navbar({ onMenuToggle }) {
   const { user } = useAuth()
   const { isDark, toggleTheme } = useTheme()
+  const { t } = useLanguage()
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [searchResults, setSearchResults] = useState([])
@@ -51,8 +53,8 @@ export default function Navbar({ onMenuToggle }) {
   // Click outside
   useEffect(() => {
     const handler = (e) => {
-      if (searchRef.current && !searchRef.current.contains(e.target)) setSearchOpen(false)
-      if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false)
+      if (searchRef.current && !searchRef.current.contains(e.target) && document.body.contains(e.target)) setSearchOpen(false)
+      if (notifRef.current && !notifRef.current.contains(e.target) && document.body.contains(e.target)) setNotifOpen(false)
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
@@ -85,7 +87,7 @@ export default function Navbar({ onMenuToggle }) {
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-sm" />
             <input
               className="input-dark pl-9 pr-4 py-2 text-sm h-9"
-              placeholder="Search books, authors, ISBN..."
+              placeholder={t('search_placeholder')}
               value={search}
               onChange={e => setSearch(e.target.value)}
               onFocus={() => searchResults.length > 0 && setSearchOpen(true)}
@@ -102,6 +104,7 @@ export default function Navbar({ onMenuToggle }) {
           <AnimatePresence>
             {searchOpen && searchResults.length > 0 && (
               <motion.div
+                onMouseDown={(e) => e.stopPropagation()}
                 initial={{ opacity: 0, y: -10, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.97 }}
@@ -136,7 +139,7 @@ export default function Navbar({ onMenuToggle }) {
                 <div className="px-4 py-2 border-t border-white/5">
                   <button onClick={() => { navigate('/books?search=' + search); setSearchOpen(false) }}
                     className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-                    View all results <FiChevronRight />
+                    {t('view_all_results')} <FiChevronRight />
                   </button>
                 </div>
               </motion.div>
@@ -168,6 +171,7 @@ export default function Navbar({ onMenuToggle }) {
           <AnimatePresence>
             {notifOpen && (
               <motion.div
+                onMouseDown={(e) => e.stopPropagation()}
                 initial={{ opacity: 0, y: -10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.95 }}
@@ -178,16 +182,16 @@ export default function Navbar({ onMenuToggle }) {
                   backdropFilter: 'blur(20px)',
                 }}>
                 <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-                  <p className="text-sm font-semibold text-white">Notifications</p>
+                  <p className="text-sm font-semibold text-white">{t('notifications')}</p>
                   {unreadCount > 0 && (
                     <button onClick={handleMarkAllRead} className="text-xs text-indigo-400 hover:text-indigo-300">
-                      Mark all read
+                      {t('mark_all_read')}
                     </button>
                   )}
                 </div>
                 <div className="max-h-72 overflow-y-auto">
                   {(notifsData?.data?.data || []).length === 0 ? (
-                    <div className="px-4 py-6 text-center text-white/30 text-sm">No notifications</div>
+                    <div className="px-4 py-6 text-center text-white/30 text-sm">{t('no_notifications')}</div>
                   ) : (
                     (notifsData?.data?.data || []).map(notif => (
                       <div key={notif.id}
@@ -204,7 +208,7 @@ export default function Navbar({ onMenuToggle }) {
                 <div className="px-4 py-2 border-t border-white/5">
                   <button onClick={() => { navigate('/notifications'); setNotifOpen(false) }}
                     className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-                    View all notifications <FiChevronRight />
+                    {t('view_all_notifications')} <FiChevronRight />
                   </button>
                 </div>
               </motion.div>

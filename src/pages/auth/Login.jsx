@@ -173,8 +173,8 @@ export default function Login() {
                 <FiBookOpen className="text-white text-xl" />
               </div>
               <div>
-                <h1 className="text-white font-bold text-lg leading-none">Smart Library</h1>
-                <p className="text-indigo-400 text-xs font-medium">Hub</p>
+                <h1 className="text-white font-bold text-lg leading-none">PMV Library</h1>
+                <p className="text-indigo-400 text-xs font-medium">Management System</p>
               </div>
             </motion.div>
 
@@ -244,7 +244,7 @@ export default function Login() {
                   style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
                   <FiBookOpen className="text-white text-lg" />
                 </div>
-                <span className="text-white font-bold text-base">Smart Library Hub</span>
+                <span className="text-white font-bold text-base">PMV Library Management System</span>
               </div>
 
               <motion.div

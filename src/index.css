@@ -186,6 +186,11 @@ body {
   font-size: 0.875rem;
 }
 
+.input-dark option {
+  background-color: #141426;
+  color: #f1f5f9;
+}
+
 .input-dark::placeholder {
   color: rgba(241, 245, 249, 0.3);
 }

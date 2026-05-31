@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { booksApi, categoriesApi, borrowingsApi, reservationsApi, usersApi } from '@/api/axios'
 import { useAuth } from '@/context/AuthContext'
@@ -19,11 +20,14 @@ export default function Books() {
   const queryClient = useQueryClient()
   const canManage = isAdmin || isLibrarian
 
+  const [searchParams] = useSearchParams()
+  const categoryParam = searchParams.get('category') || ''
+
   // Layout & Filter states
   const [viewMode, setViewMode] = useState('grid')
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('')
+  const [category, setCategory] = useState(categoryParam)
   const [availability, setAvailability] = useState('all')
   const [sortBy, setSortBy] = useState('title')
 

@@ -177,7 +177,7 @@ export default function Register() {
 
     const result = await register(payload)
     if (result.success) {
-      toast.success('Account created! Welcome to Smart Library Hub 🎉')
+      toast.success('Account created! Welcome to PMV Library Management System 🎉')
       navigate('/dashboard', { replace: true })
     } else {
       toast.error(result.message || 'Registration failed')
@@ -222,7 +222,7 @@ export default function Register() {
                 <FiBookOpen className="text-white text-lg" />
               </div>
               <div>
-                <h1 className="text-white font-bold text-base leading-none">Smart Library Hub</h1>
+                <h1 className="text-white font-bold text-base leading-none">PMV Library Management System</h1>
                 <p className="text-indigo-400 text-xs">Create your account</p>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function Register() {
                 {step === 2 && (
                   <div>
                     <h2 className="text-xl font-bold text-white mb-1">Choose Your Role</h2>
-                    <p className="text-white/40 text-sm mb-6">Select how you&apos;ll use Smart Library Hub</p>
+                    <p className="text-white/40 text-sm mb-6">Select how you&apos;ll use PMV Library Management System</p>
                     <div className="grid grid-cols-2 gap-4">
                       <RoleCard
                         role="student"

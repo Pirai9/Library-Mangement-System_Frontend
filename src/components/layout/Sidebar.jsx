@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
+import { useLanguage } from '@/context/LanguageContext'
 import {
   FiHome, FiBook, FiTag, FiRepeat, FiBookmark,
   FiBarChart2, FiPlayCircle, FiUsers, FiSettings,
@@ -36,9 +37,24 @@ const roleBgs = {
   student: 'bg-emerald-500/20',
 }
 
+const labelKeys = {
+  'Dashboard': 'dashboard',
+  'Books': 'books',
+  'Categories': 'categories',
+  'Borrowed Books': 'borrowed_books',
+  'Reservations': 'reservations',
+  'Digital Library': 'digital_library',
+  'Analytics': 'analytics',
+  'User Management': 'users',
+  'Notifications': 'notifications',
+  'Profile': 'profile',
+  'Settings': 'settings',
+}
+
 export default function Sidebar({ collapsed, setCollapsed }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const { t } = useLanguage()
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
 
   useEffect(() => {
@@ -82,8 +98,8 @@ export default function Sidebar({ collapsed, setCollapsed }) {
               exit={{ opacity: 0, x: -10 }}
               transition={{ duration: 0.2 }}
             >
-              <p className="font-bold text-sm gradient-text leading-tight">Smart Library</p>
-              <p className="text-xs text-white/40">Hub v1.0</p>
+              <p className="font-bold text-sm gradient-text leading-tight">{t('app_title')}</p>
+              <p className="text-xs text-white/40">{t('app_subtitle')}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -118,32 +134,36 @@ export default function Sidebar({ collapsed, setCollapsed }) {
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
-        {filteredNav.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.path === '/'}
-            className={({ isActive }) =>
-              `sidebar-link ${isActive ? 'active' : ''} ${collapsed && !isMobile ? 'justify-center' : ''}`
-            }
-            title={collapsed && !isMobile ? item.label : undefined}
-            onClick={() => isMobile && setCollapsed(true)}
-          >
-            <item.icon className="text-base flex-shrink-0" />
-            <AnimatePresence>
-              {!collapsed && (
-                <motion.span
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  className="text-sm"
-                >
-                  {item.label}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </NavLink>
-        ))}
+        {filteredNav.map((item) => {
+          const translationKey = labelKeys[item.label] || item.label.toLowerCase()
+          const displayLabel = t(translationKey)
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `sidebar-link ${isActive ? 'active' : ''} ${collapsed && !isMobile ? 'justify-center' : ''}`
+              }
+              title={collapsed && !isMobile ? displayLabel : undefined}
+              onClick={() => isMobile && setCollapsed(true)}
+            >
+              <item.icon className="text-base flex-shrink-0" />
+              <AnimatePresence>
+                {!collapsed && (
+                  <motion.span
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    className="text-sm"
+                  >
+                    {displayLabel}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </NavLink>
+          )
+        })}
       </nav>
 
       {/* Bottom actions */}
@@ -156,7 +176,7 @@ export default function Sidebar({ collapsed, setCollapsed }) {
           <AnimatePresence>
             {!collapsed && (
               <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                Logout
+                {t('logout')}
               </motion.span>
             )}
           </AnimatePresence>
